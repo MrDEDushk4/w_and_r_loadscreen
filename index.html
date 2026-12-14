@@ -173,6 +173,53 @@
             0%   { transform: translate(-50%, -50%) translateY(0); }
             100% { transform: translate(-50%, -50%) translateY(-10px); }
         }
+
+        /* Информация о подключении */
+        .server-warning {
+            position: absolute;
+            left: clamp(24px, 3vw, 42px);
+            bottom: clamp(24px, 3.8vh, 38px);
+            z-index: 12;
+            max-width: min(390px, 32vw);
+            color: rgba(255,255,255,.88);
+            font: 12px/1.5 'Montserrat', 'Segoe UI', Arial, sans-serif;
+            letter-spacing: .1px;
+            text-shadow: 0 2px 8px #000;
+            pointer-events: none;
+        }
+        .server-qr {
+            position: absolute;
+            right: clamp(24px, 3vw, 42px);
+            bottom: clamp(22px, 3vh, 34px);
+            z-index: 12;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 10px;
+            background: rgba(18,18,20,.78);
+            color: #fff;
+            font: 11px/1.4 'Montserrat', 'Segoe UI', Arial, sans-serif;
+            text-decoration: none;
+            text-shadow: 0 1px 5px #000;
+            backdrop-filter: blur(6px);
+        }
+        .server-qr img {
+            display: block;
+            width: 76px;
+            height: 76px;
+            padding: 4px;
+            border-radius: 4px;
+            background: #fff;
+        }
+        .server-qr strong { display: block; font-size: 12px; margin-bottom: 4px; }
+        @media (max-width: 700px) {
+            .server-warning { max-width: 48vw; font-size: 10px; }
+            .server-qr { gap: 7px; padding: 7px; font-size: 9px; }
+            .server-qr img { width: 60px; height: 60px; }
+        }
+
     </style>
 </head>
 <body>
@@ -198,6 +245,17 @@
         </div>
     </div>
 
+
+    <div class="server-warning">
+        Если с адресом 135.125.188.210:27000 у вас не получается войти,
+        попробуйте 212.22.85.14:27000 (в основном эта проблема у игроков из России).
+    </div>
+
+    <a class="server-qr" id="serverQrLink" href="ip.html" target="_blank" rel="noopener">
+        <img id="serverQrImage" alt="QR-код страницы с IP сервера">
+        <span><strong>IP сервера</strong>Сканируйте QR-код,<br>чтобы скопировать адрес</span>
+    </a>
+
     <div class="bottom-slogan">
         Без лишнего хлама. С опором на RP.
     </div>
@@ -205,6 +263,13 @@
     <div class="screen-frame"></div>
 
     <script>
+
+        // QR ведёт на отдельную страницу с IP; относительный адрес работает и на GitHub Pages.
+        const ipPageUrl = new URL('ip.html', window.location.href).href;
+        document.getElementById('serverQrLink').href = ipPageUrl;
+        document.getElementById('serverQrImage').src =
+            'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent(ipPageUrl);
+
         const canvas = document.getElementById('waveCanvas');
         const ctx = canvas.getContext('2d');
 
